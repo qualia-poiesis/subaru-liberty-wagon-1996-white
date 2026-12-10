@@ -1,0 +1,285 @@
+{
+  "schema_version": "yaml-ld-q42/v2",
+  "asset_schema": "hmc-asset-schema/v2",
+  "@id": "https://qualia.poiesis.org/entities/subaru-liberty-wagon-1996-white",
+  "slug": "subaru-liberty-wagon-1996-white",
+  "title": "Subaru Liberty 1996 BG glacier white touring wagon",
+  "source_repo": "poiesis",
+  "asset_class": "vehicle",
+  "spatial_topology": {
+    "coordinate_frame": {
+      "up": "+Y",
+      "forward": "+Z",
+      "units": "m",
+      "pivot_convention": "base_centered_ground_contact"
+    },
+    "aabb_min_m": [
+      -1.02,
+      0.0,
+      -2.42
+    ],
+    "aabb_max_m": [
+      1.02,
+      1.6,
+      2.3
+    ],
+    "bounding_sphere_m": 2.76,
+    "streaming": {
+      "priority_weight": 0.8,
+      "hlod_mergeable": false
+    },
+    "render_profiles": {
+      "holo": {
+        "entry": "dist/subaru-liberty-wagon-1996-white-pbr.10d",
+        "section": "HOLO:0x0306",
+        "harmonic_order_max": 8
+      },
+      "lod0": {
+        "entry": "dist/lods/lod0.10d",
+        "screen_px_min": 160
+      },
+      "lod1": {
+        "entry": "dist/lods/lod1.10d",
+        "screen_px_min": 64
+      },
+      "lod2": {
+        "entry": "dist/lods/lod2.10d",
+        "screen_px_min": 24
+      },
+      "impostor": {
+        "entry": "dist/lods/impostor.10d",
+        "oct_grid": [
+          4,
+          4
+        ],
+        "screen_px_min": 4
+      }
+    },
+    "collision_hulls": {
+      "simple": [
+        {
+          "shape": "box",
+          "half_extents_m": [
+            0.9,
+            0.7,
+            2.1
+          ]
+        }
+      ]
+    },
+    "visibility_proxies": {
+      "shadow_proxy": "dist/lods/lod2.10d"
+    }
+  },
+  "physics_matter": {
+    "dynamics": {
+      "body_type": "kinematic_articulated",
+      "mass_kg": 1420.0,
+      "friction_static": 0.85,
+      "friction_dynamic": 0.7,
+      "restitution": 0.05
+    },
+    "surface_materials": [
+      {
+        "tag": "poiesis:ClearcoatPaint",
+        "traction": 0.2
+      },
+      {
+        "tag": "poiesis:TyreRubber",
+        "traction": 0.85
+      }
+    ],
+    "fracture_destructibility": {
+      "destructible": false,
+      "not_applicable_reason": "Non-violent commons preservation invariant"
+    },
+    "thermodynamics_weathering": {
+      "thermal_emission_c": 35.0,
+      "ignition_temp_c": null,
+      "wetness_porosity": 0.05,
+      "accumulation_up_mask": true
+    }
+  },
+  "kinematics_animation": {
+    "rig": {
+      "section": "SKL2",
+      "joint_count": 18,
+      "root_joint_index": 0
+    },
+    "ik_targets": [
+      {
+        "id": "ik_ground_contact",
+        "mode": "terrain_plant"
+      }
+    ],
+    "secondary_motion": {
+      "spring_chains": [
+        "suspension"
+      ]
+    },
+    "state_graph": {
+      "default_clip": "IdleParked",
+      "clips": {
+        "IdleParked": {
+          "duration_s": 1.4,
+          "looping": true,
+          "stride_m": 0.0
+        },
+        "DriveCruiseWheelSpin": {
+          "duration_s": 1.4,
+          "looping": true,
+          "stride_m": 0.0
+        },
+        "SteerAckermannSweep": {
+          "duration_s": 1.4,
+          "looping": true,
+          "stride_m": 0.0
+        },
+        "SuspensionJounceRebound": {
+          "duration_s": 1.4,
+          "looping": true,
+          "stride_m": 0.0
+        },
+        "TailgateCampOpenClose": {
+          "duration_s": 1.4,
+          "looping": true,
+          "stride_m": 0.0
+        },
+        "DoorsOpenClose": {
+          "duration_s": 1.4,
+          "looping": true,
+          "stride_m": 0.0
+        },
+        "FoldFlatCargoBay": {
+          "duration_s": 1.4,
+          "looping": true,
+          "stride_m": 0.0
+        }
+      }
+    }
+  },
+  "interactions_affordances": {
+    "trigger_volumes": [
+      {
+        "id": "trigger_driver_enter_exit",
+        "shape": "sphere",
+        "radius_m": 4.0,
+        "kind": "vehicle_trigger"
+      },
+      {
+        "id": "trigger_buddy_board_seat_or_bay",
+        "shape": "sphere",
+        "radius_m": 4.0,
+        "kind": "vehicle_trigger"
+      },
+      {
+        "id": "trigger_open_tailgate_camp_setup",
+        "shape": "sphere",
+        "radius_m": 4.0,
+        "kind": "vehicle_trigger"
+      },
+      {
+        "id": "trigger_headlights_day_night",
+        "shape": "sphere",
+        "radius_m": 4.0,
+        "kind": "vehicle_trigger"
+      },
+      {
+        "id": "trigger_park_at_showground_bay",
+        "shape": "sphere",
+        "radius_m": 4.0,
+        "kind": "vehicle_trigger"
+      }
+    ],
+    "smart_object_slots": [
+      {
+        "affordance_iri": "poiesis:DriverSocket",
+        "id": "socket_driver_tim_v4",
+        "max_concurrent": 1
+      },
+      {
+        "affordance_iri": "poiesis:CompanionSocket",
+        "id": "socket_passenger_buddy",
+        "max_concurrent": 1
+      },
+      {
+        "affordance_iri": "poiesis:hasPlantingSocket",
+        "id": "socket_planting_aref",
+        "max_concurrent": 2
+      },
+      {
+        "affordance_iri": "poiesis:hasStockingSocket",
+        "id": "socket_stocking_aref",
+        "max_concurrent": 1
+      },
+      {
+        "affordance_iri": "poiesis:VehicleSocket",
+        "id": "socket_wagon_dog_bay",
+        "max_concurrent": 1
+      },
+      {
+        "affordance_iri": "poiesis:VehicleSocket",
+        "id": "socket_roof_rack",
+        "max_concurrent": 1
+      },
+      {
+        "affordance_iri": "poiesis:VehicleSocket",
+        "id": "socket_tow_hitch",
+        "max_concurrent": 1
+      }
+    ],
+    "state_machine": {
+      "script_abi": "vibe:0.1/actuation-scalar",
+      "controller": "source/actuation.vibe",
+      "trust_principal": "PermissiveCommons"
+    },
+    "navigation_markup": {
+      "navmesh_carve": "dynamic_obstacle",
+      "traversal_cost_multiplier": 1.2
+    },
+    "eont_section": "EONT:SectionType=17"
+  },
+  "sensory_spectral_acoustic": {
+    "surface_optical": {
+      "albedo": "dist/surface-albedo.png",
+      "normal": "dist/surface-normal.png",
+      "orm": "dist/surface-orm.png"
+    },
+    "acoustic_profile": {
+      "cues": [
+        {
+          "id": "cue.vehicle",
+          "entry": "dist/subaru-liberty-wagon-1996-white-cue.qac",
+          "loudness_db_1m": 68.0
+        }
+      ]
+    },
+    "non_visual_stimuli": {
+      "emf_entry": "dist/subaru-liberty-wagon-1996-white-field.emf",
+      "m64_entry": "dist/subaru-liberty-wagon-1996-white-material.m64"
+    }
+  },
+  "persistence_provenance": {
+    "serialization": {
+      "delta_fields": [
+        "world_pos64",
+        "yaw_rad",
+        "state_id"
+      ],
+      "dirty_bit_mask_bits": 16
+    },
+    "provenance_rights": {
+      "creator": "Timothy Charles Holborn",
+      "license_spdx": "CC-BY-NC-ND-4.0",
+      "human_rights_note": "UDHR Article 27(2) and ICESCR Article 15(1)(c); Permissive Commons"
+    },
+    "historical_epoch_clock": {
+      "valid_from_year": 1996,
+      "valid_to_year": 2026
+    },
+    "inventory_yield": {
+      "stowable": false,
+      "inspection_lore_q42": "dist/artefact.q42"
+    }
+  }
+}

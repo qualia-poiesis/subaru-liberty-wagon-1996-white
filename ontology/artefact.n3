@@ -1,0 +1,15 @@
+@prefix poiesis: <https://qualia.poiesis.org/ontology#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://qualia.poiesis.org/entities/subaru-liberty-wagon-1996-white> a poiesis:PassengerVehicle ;
+    dct:title "Subaru Liberty 1996 BG glacier white touring wagon" ;
+    poiesis:hasPlantingSocket <https://qualia.poiesis.org/entities/subaru-liberty-wagon-1996-white#socket-planting-aref> ;
+    poiesis:hasStockingSocket <https://qualia.poiesis.org/entities/subaru-liberty-wagon-1996-white#socket-stocking-aref> ;
+    poiesis:hasSocket <https://qualia.poiesis.org/entities/subaru-liberty-wagon-1996-white#socket_driver_tim_v4> ;
+    poiesis:hasSocket <https://qualia.poiesis.org/entities/subaru-liberty-wagon-1996-white#socket_passenger_buddy> ;
+    poiesis:hasSocket <https://qualia.poiesis.org/entities/subaru-liberty-wagon-1996-white#socket_wagon_dog_bay> ;
+    poiesis:hasSocket <https://qualia.poiesis.org/entities/subaru-liberty-wagon-1996-white#socket_roof_rack> ;
+    poiesis:hasSocket <https://qualia.poiesis.org/entities/subaru-liberty-wagon-1996-white#socket_tow_hitch> ;
+    poiesis:curbMassKg "1420.0"^^xsd:decimal ;
+    poiesis:groundContact "tyre_y_0" .

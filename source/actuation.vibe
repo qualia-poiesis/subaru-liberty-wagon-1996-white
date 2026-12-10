@@ -1,0 +1,66 @@
+import "vibe:0.1/math" as math;
+requires [capability("capability.invoke")];
+
+// subaru-liberty-wagon-1996-white runtime actuation. Hooks: on_spawn, on_tick, on_trigger, on_macro, summarize_observation.
+
+pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { return lo; }
+    if x > hi { return hi; }
+    return x;
+}
+
+pure fn on_spawn(terrain_y: f64, epoch_year: f64) {
+    return {
+        entity_iri: "https://qualia.poiesis.org/entities/subaru-liberty-wagon-1996-white",
+        domain: "made_world",
+        grounded_datum_y_m: terrain_y,
+        mechanism_state: "parked",
+        epoch_year: clamp(epoch_year, 1994.0, 2026.0),
+        non_violent: true
+    };
+}
+
+pure fn on_tick(speed_ms: f64, time_s: f64, suspension_load: f64) {
+    let spin = clamp(speed_ms, 0.0, 40.0) * time_s;
+    let sag = clamp(suspension_load, 0.0, 1.0);
+    return {
+        wheel_spin_rad: spin,
+        morph_TyreContactPatchSquash: sag,
+        morph_SuspensionLoadSag: sag * 0.5,
+        non_violent: true
+    };
+}
+
+pure fn on_trigger(trigger_id: f64, distance_m: f64) {
+    let near_bay = if distance_m < 12.0 { 1.0 } else { 0.0 };
+    return {
+        trigger_id: trigger_id,
+        proximity: near_bay,
+        named_triggers: "trigger_driver_enter_exit trigger_buddy_board_seat_or_bay trigger_open_tailgate_camp_setup trigger_headlights_day_night trigger_park_at_showground_bay",
+        non_violent: true
+    };
+}
+
+pure fn on_macro(macro_id: f64, daylight_01: f64) {
+    return {
+        macro_id: macro_id,
+        headlamp_emissive: 1.0 - clamp(daylight_01, 0.0, 1.0),
+        epoch_blend: clamp(daylight_01, 0.0, 1.0)
+    };
+}
+
+pure fn summarize_observation(load_01: f64, occupants: f64) {
+    return {
+        entity_iri: "https://qualia.poiesis.org/entities/subaru-liberty-wagon-1996-white",
+        asset_class: "vehicle",
+        load_01: clamp(load_01, 0.0, 1.0),
+        occupant_count: occupants,
+        summary: "subaru-liberty-wagon-1996-white parked on y=0 tyre contact; triggers trigger_driver_enter_exit trigger_buddy_board_seat_or_bay trigger_open_tailgate_camp_setup trigger_headlights_day_night trigger_park_at_showground_bay"
+    };
+}
+
+let sample_spawn = on_spawn(0.0, 2016.0);
+let sample_tick = on_tick(0.0, 1.0, 0.2);
+let sample_trigger = on_trigger(1.0, 6.0);
+let sample_macro = on_macro(1.0, 0.7);
+let sample_summary = summarize_observation(0.3, 2.0);
