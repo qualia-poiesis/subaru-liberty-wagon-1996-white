@@ -27,3 +27,13 @@ artifacts:
   gtop_q42: "dist/subaru-liberty-wagon-1996-white-gtop.q42"
   index_q42: "dist/index.q42"
   artefact_q42: "dist/artefact.q42"
+odrl_policy:
+  policy_id: "PC-PAYDOWN-1.0"
+  attribution_required: true
+  free_for_natural_persons: true
+  perpetual_fees_prohibited: true
+  author_attribution: "Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0)"
+maturity_tier: "M0"
+provenance:
+  was_derived_from: "urn:sha256:7cf66bd555849afbe97f38818c7a3154c2caa72c4c436d2b6a3b7052b1f9ec8e"
+  pre_upgrade_sha256: "7cf66bd555849afbe97f38818c7a3154c2caa72c4c436d2b6a3b7052b1f9ec8e"
